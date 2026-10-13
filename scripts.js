@@ -119,6 +119,45 @@
           body: "Deck Finder recommends decks from your collection by legend and champion archetype, with an honest within-reach affordability read on each one."
         }
       ]
+    },
+    ledger: {
+      steps: [
+        {
+          img: "src/images/projects/ledger-01-report.jpg",
+          title: "The report, straight off the chain",
+          body: "Parcel number in, home-history report out — rendered live from two Solidity contracts with no database anywhere. The amber banner is the honesty clause: no records means nothing was recorded, not that nothing happened."
+        },
+        {
+          img: "src/images/projects/ledger-02-verified.jpg",
+          title: "Signed at the source",
+          body: "The panel job is Tier 2 because two parties signed it: a licensed electrician attested, then the township countersigned. The registry resolves her key to a name and license number — that attribution is the whole trust model."
+        },
+        {
+          img: "src/images/projects/ledger-03-statute.jpg",
+          title: "By statute, never “inspected”",
+          body: "The roof replacement shows the third trust state: the township's window lapsed and policy — not an inspector — acknowledged it. The record keeps office: no signature and names the claimer, so the report can say “by statute” without ever implying it was checked."
+        },
+        {
+          img: "src/images/projects/ledger-04-stalled.jpg",
+          title: "Stall flags, derived not stored",
+          body: "A record 335 days overdue is flagged the moment anyone reads it — computed from on-chain timestamps, no bots, no cron jobs, nothing to forget. The same flag that nags a contractor measures the office's backlog."
+        },
+        {
+          img: "src/images/projects/ledger-05-rejected.jpg",
+          title: "Rejections are history",
+          body: "The township refused this basement filing — by whom, when, and a hash of the reason, permanently on the record. Nothing is ever edited or deleted."
+        },
+        {
+          img: "src/images/projects/ledger-06-amended.jpg",
+          title: "Corrections are new records",
+          body: "The resubmitted filing points back at the one it replaces. Append-only is the design: an audit trail where rewriting history is structurally impossible, not just prohibited."
+        },
+        {
+          img: "src/images/projects/ledger-07-verify.jpg",
+          title: "Verify it yourself",
+          body: "The chain stores only hashes. Paste the document's bytes and the report recomputes keccak256 in your browser, matching it against the on-chain anchors — byte-for-byte proof the document you were handed is the one that was recorded."
+        }
+      ]
     }
   };
 
