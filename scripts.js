@@ -91,6 +91,42 @@
         }
       ]
     },
+    numbers: {
+      ctaLabel: "View the code",
+      ctaHref: "https://github.com/Haytes/HouseNumbers",
+      steps: [
+        {
+          img: "src/images/projects/numbers-01-studio.jpg",
+          title: "Pick a font, get real millimetres",
+          body: "Type a number and the standing view draws CAD-style dimensions — per-digit widths, height at the tallest piece. Everything runs locally: 25 bundled fonts, the geometry engine, even the STL writer. No build, no server — double-click the HTML and it works offline."
+        },
+        {
+          img: "src/images/projects/numbers-02-fonts.jpg",
+          title: "Twenty-five fonts, or bring your own",
+          body: "Modern, display, serif, and stencil picks, all SIL Open Font License — the modern statics are instanced from Google's variable fonts and subset to Latin. Drop any TTF, OTF, or WOFF to use your own; the preview re-renders it on the spot through a registered FontFace."
+        },
+        {
+          img: "src/images/projects/numbers-03-inches.jpg",
+          title: "Units that read like a tape measure",
+          body: "Switch to inches and every field speaks fractions: displayed rounded to 1/16\", and typed the same way — 4 1/2, 3-7/8, 7/8, or a plain decimal all parse. The model and exported STL always stay in millimetres, which is what slicers expect. Width and height stretch independently on top of the base size."
+        },
+        {
+          img: "src/images/projects/numbers-04-bed.jpg",
+          title: "Will it fit the bed?",
+          body: "Show on bed lays the number flat on the plate exactly as it will print, on a 10 mm grid with printer presets — Bambu, Prusa, Ender, Voron — or a custom bed size. If the footprint won't fit, the panel says so before you find out at the printer."
+        },
+        {
+          img: "src/images/projects/numbers-05-print.jpg",
+          title: "One piece, or one digit per file",
+          body: "Print layout spaces each digit across the bed with a gap — exactly the parts you'll print at once — and the fit check uses that spaced row. Export defaults to one STL per digit, each centred at the slicer origin and sharing the assembled text's scale; untick it for a single file joined by a connector bar."
+        },
+        {
+          img: "src/images/projects/numbers-06-test.jpg",
+          title: "Geometry that's unit-tested",
+          body: "The font-to-STL core runs identically in the browser and in Node, so the pipeline is tested headlessly: exact output dimensions, watertightness (every edge shared by exactly two triangles), counter holes, connector-bar volume, and the binary STL byte layout — across every bundled font."
+        }
+      ]
+    },
     riftbound: {
       steps: [
         {
