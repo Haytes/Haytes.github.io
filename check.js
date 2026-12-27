@@ -50,11 +50,44 @@ function checkOldAddresses() {
   if (!site) return;
   // Once the site has its own domain, every address it hands out should use it:
   // the github.io address still redirects, but previews and links should not lean on that.
-  for (const name of ["index.html", "scripts.js", "404.html"]) {
+  for (const name of ["index.html", "scripts.js", "404.html", "robots.txt", "sitemap.xml"]) {
     if (!exists(name)) continue;
     for (const url of unique(matches(read(name), githubPagesAddress, 0))) {
       problems.push(name + " still hands out the old address " + url);
     }
+  }
+}
+
+// --- search-engine files and structured data ------------------------------------
+// Both are read by machines, so a mistake in them is invisible on the page.
+function checkStructuredData(name, html) {
+  for (const block of matches(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, 1)) {
+    let data;
+    try {
+      data = JSON.parse(block);
+    } catch (error) {
+      problems.push(name + ": the structured data is not valid JSON (" + error.message + ")");
+      continue;
+    }
+    if (site && data.url && data.url !== site) {
+      problems.push(name + ": the structured data gives the address " + data.url + " instead of " + site);
+    }
+  }
+}
+
+function checkSitemap() {
+  if (exists("sitemap.xml")) {
+    const listed = matches(read("sitemap.xml"), /<loc>([^<]+)<\/loc>/g, 1);
+    if (!listed.length) problems.push("sitemap.xml lists no address");
+    for (const url of listed) {
+      if (site && !url.startsWith(site)) problems.push("sitemap.xml lists " + url + ", which is outside " + site);
+      // Every listed address has to lead to a page that exists.
+      const file = decodeURIComponent(url.replace(/^https?:\/\/[^/]+/, "").split(/[?#]/)[0]).replace(/^\//, "") || "index.html";
+      if (!exists(file)) problems.push("sitemap.xml lists " + url + ", but there is no " + file);
+    }
+  }
+  if (site && exists("robots.txt") && !read("robots.txt").includes("Sitemap: " + site + "sitemap.xml")) {
+    problems.push("robots.txt should name the sitemap as " + site + "sitemap.xml");
   }
 }
 
@@ -165,6 +198,7 @@ const externalUrls = new Set();
 if (exists("index.html")) {
   const html = read("index.html");
   checkAddress("index.html", html);
+  checkStructuredData("index.html", html);
   checkScript("scripts.js", html);
   for (const url of checkHtml("index.html", html, false, true)) externalUrls.add(url);
 }
@@ -175,6 +209,7 @@ if (exists("404.html")) {
   for (const url of checkHtml("404.html", html, true, false)) externalUrls.add(url);
 }
 checkOldAddresses();
+checkSitemap();
 
 const siteFile = cname ? "CNAME (" + cname + ")" : "no CNAME file";
 notes.push("site address: " + (site || "none declared") + " — " + siteFile);

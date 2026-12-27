@@ -71,7 +71,7 @@
     inbox: {
       label: "Inbox, Please",
       ctaLabel: "Play it now",
-      ctaHref: "https://haytes.github.io/InboxPlease/",
+      ctaHref: "https://mhayter.ca/InboxPlease/",
       steps: [
         {
           img: "src/images/projects/inbox-01-title.jpg",
