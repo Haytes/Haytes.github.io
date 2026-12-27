@@ -5,17 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mac Hayter — Security Engineer</title>
   <meta name="description" content="Mac Hayter — Senior Software Security Engineer at Yelp. Incident detection & response, phishing defense, and account integrity. Previously Meta, Yelp, and IBM.">
+  <meta name="author" content="Mac Hayter">
   <meta property="og:title" content="Mac Hayter — Security Engineer">
   <meta property="og:description" content="Senior Software Security Engineer at Yelp. Incident detection & response, phishing defense, account integrity.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://haytes.github.io/">
+  <meta property="og:site_name" content="Mac Hayter">
+  <meta property="og:locale" content="en_CA">
   <meta property="og:image" content="https://haytes.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mac Hayter — senior software security engineer at yelp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Mac Hayter — Security Engineer">
   <meta name="twitter:description" content="Senior Software Security Engineer at Yelp. Incident detection & response, phishing defense, account integrity.">
   <meta name="twitter:image" content="https://haytes.github.io/og-image.png">
+  <meta name="twitter:image:alt" content="Mac Hayter — senior software security engineer at yelp">
   <meta name="theme-color" content="#0d1117" id="theme-color-meta">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d1117'/%3E%3Ctext x='6' y='22' font-family='monospace' font-size='15' fill='%233fb950'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script>
     // Apply saved theme before first paint to avoid a flash.
     (function () {
@@ -258,28 +266,36 @@
           </article>
 
           <article class="card">
-            <h3>Customer Relationship Management Application</h3>
+            <div class="card-top">
+              <h3>Customer Relationship Management Application</h3>
+            </div>
             <p class="pitch">A role-based CRM for a sales team — pipeline, policies, and commissions.</p>
             <ul class="points">
               <li>Lead, contact, client, carrier, and policy tracking with a commission approval workflow</li>
               <li>Fuzzy duplicate detection at creation time: update the existing record or split into a new one</li>
               <li>Fourteen-table schema with row-level security; Playwright E2E suite running desktop and mobile profiles</li>
             </ul>
-            <div class="tags">
-              <span class="tag mono">Next.js 16</span><span class="tag mono">MUI</span><span class="tag mono">Supabase / RLS</span><span class="tag mono">Playwright</span>
+            <div class="card-footer">
+              <div class="tags">
+                <span class="tag mono">Next.js 16</span><span class="tag mono">MUI</span><span class="tag mono">Supabase / RLS</span><span class="tag mono">Playwright</span>
+              </div>
             </div>
           </article>
 
           <article class="card">
-            <h3>Survivor Pool</h3>
+            <div class="card-top">
+              <h3>Survivor Pool</h3>
+            </div>
             <p class="pitch">A fantasy-pool platform for the TV show — join with a code, get a team, climb the leaderboard.</p>
             <ul class="points">
               <li>Constraint-satisfaction auto-assignment guarantees no two players share more than one contestant</li>
               <li>~45 typed scoring categories — immunity, idols, blindside bonuses, fire-making — with per-episode recaps</li>
               <li>Live leaderboard, admin episode entry, email + Google auth, row-level security throughout</li>
             </ul>
-            <div class="tags">
-              <span class="tag mono">Next.js 16</span><span class="tag mono">TypeScript</span><span class="tag mono">Supabase Auth</span><span class="tag mono">algorithms</span>
+            <div class="card-footer">
+              <div class="tags">
+                <span class="tag mono">Next.js 16</span><span class="tag mono">TypeScript</span><span class="tag mono">Supabase Auth</span><span class="tag mono">algorithms</span>
+              </div>
             </div>
           </article>
 
@@ -320,7 +336,7 @@
         <p class="demo-body"></p>
         <div class="demo-controls">
           <button class="demo-btn" type="button" data-demo-prev>← Back</button>
-          <div class="demo-dots" aria-label="Walkthrough steps"></div>
+          <div class="demo-dots" role="group" aria-label="Walkthrough steps"></div>
           <span class="demo-actions">
             <a class="demo-cta-link" data-demo-cta href="#" target="_blank" rel="noopener">View source ↗</a>
             <button class="demo-btn primary" type="button" data-demo-next>Next →</button>

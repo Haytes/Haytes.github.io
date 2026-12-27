@@ -269,6 +269,10 @@
       var el = document.getElementById(id);
       if (el) spy.observe(el);
     });
+
+    // The hero has no nav link: when it is back in view, nothing is active.
+    var hero = document.getElementById("top");
+    if (hero) spy.observe(hero);
   }
 
   // Scroll reveal: fade sections/cards in as they enter the viewport.

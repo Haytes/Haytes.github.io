@@ -14,6 +14,9 @@
   --text-dim: #969ea8;
   --accent: #3fb950;
   --accent-soft: rgba(63, 185, 80, 0.14);
+  /* Fill for solid buttons: white text on the bright accent above only reaches
+     2.5:1, so filled buttons use the deeper green (5.1:1) in the dark theme. */
+  --accent-fill: #1a7f37;
   --grid-line: rgba(230, 237, 243, 0.045);
   --shadow: 0 8px 30px rgba(1, 4, 9, 0.45);
 }
@@ -28,7 +31,9 @@
     --text: #1f2328;
     --text-dim: #5f6871;
     --accent: #1a7f37;
-    --accent-soft: rgba(26, 127, 55, 0.1);
+    /* A fainter tint than the dark theme's: green text on it needs 4.5:1. */
+    --accent-soft: rgba(26, 127, 55, 0.06);
+    --accent-fill: var(--accent);
     --grid-line: rgba(31, 35, 40, 0.05);
     --shadow: 0 8px 30px rgba(140, 149, 159, 0.2);
   }
@@ -43,7 +48,8 @@
   --text: #1f2328;
   --text-dim: #5f6871;
   --accent: #1a7f37;
-  --accent-soft: rgba(26, 127, 55, 0.1);
+  --accent-soft: rgba(26, 127, 55, 0.06);
+  --accent-fill: var(--accent);
   --grid-line: rgba(31, 35, 40, 0.05);
   --shadow: 0 8px 30px rgba(140, 149, 159, 0.2);
 }
@@ -57,6 +63,9 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 4.5rem;
+  /* Keep the scrollbar's space reserved while the tour locks scrolling, so the
+     page doesn't jump sideways on systems with classic scrollbars. */
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -64,7 +73,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
-    Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    Arial, "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
   font-size: 17px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
@@ -74,6 +83,13 @@ body {
 
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
+
+/* Links inside a sentence are underlined, so they're not found by color alone. */
+p a,
+li a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
 
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -144,7 +160,16 @@ a:hover { text-decoration: underline; }
 }
 .nav a:hover { color: var(--text); text-decoration: none; }
 
+/* Taller invisible hit areas for fingers: the padding grows the box and the
+   matching negative margin leaves it exactly where it was. */
+.nav a,
+.logo {
+  padding: 0.7rem 0;
+  margin: -0.7rem 0;
+}
+
 .theme-toggle {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -158,6 +183,13 @@ a:hover { text-decoration: underline; }
   cursor: pointer;
 }
 .theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+
+/* Visible button is 34px; the invisible ::after grows the touch target to 46px. */
+.theme-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
 
 .theme-toggle .icon-sun { display: none; }
 :root:not([data-theme="dark"]) .theme-toggle .icon-sun { display: block; }
@@ -242,6 +274,14 @@ a:hover { text-decoration: underline; }
 
 @keyframes blink { 50% { opacity: 0; } }
 
+/* The "page not found" page is the hero on its own. */
+.hero.notfound {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  border-bottom: none;
+}
+
 .hero .blurb {
   max-width: 42rem;
   margin: 0.4rem 0 0.6rem;
@@ -271,16 +311,11 @@ a:hover { text-decoration: underline; }
 .btn:hover { text-decoration: none; border-color: var(--accent); color: var(--accent); }
 
 .btn.primary {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
   color: #ffffff;
 }
-:root:not([data-theme="dark"]) .btn.primary,
-:root[data-theme="light"] .btn.primary { color: #ffffff; }
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) .btn.primary { color: #ffffff; }
-}
-.btn.primary:hover { filter: brightness(1.08); color: #ffffff; }
+.btn.primary:hover { filter: brightness(1.05); color: #ffffff; }
 
 /* ----- sections ------------------------------------------------------------ */
 
@@ -635,11 +670,11 @@ a:hover { text-decoration: underline; }
 .demo-btn:disabled { opacity: 0.4; cursor: default; }
 
 .demo-btn.primary {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
   color: #ffffff;
 }
-.demo-btn.primary:hover { color: #ffffff; filter: brightness(1.08); }
+.demo-btn.primary:hover { color: #ffffff; filter: brightness(1.05); }
 
 .demo-cta-link {
   font-size: 0.88rem;
@@ -687,6 +722,7 @@ a:hover { text-decoration: underline; }
 }
 
 .demo-cta {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -703,16 +739,23 @@ a:hover { text-decoration: underline; }
   transition: background 0.15s ease, color 0.15s ease;
 }
 
+/* Visible button is 30px; the invisible ::after grows the touch target to 44px. */
+.demo-cta::after {
+  content: "";
+  position: absolute;
+  inset: -7px 0;
+}
+
 .demo-cta.solid {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
   color: #ffffff;
 }
 
-.demo-cta.solid:hover { filter: brightness(1.08); color: #ffffff; }
+.demo-cta.solid:hover { filter: brightness(1.05); color: #ffffff; }
 
 .demo-cta:hover {
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #ffffff;
   text-decoration: none;
 }
@@ -758,6 +801,8 @@ a:hover { text-decoration: underline; }
   gap: 0.45rem;
   color: var(--text-dim);
   font-size: 0.94rem;
+  padding: 0.6rem 0; /* taller hit area; the negative margin keeps the look */
+  margin: -0.6rem 0;
 }
 .contact-row a:hover { color: var(--accent); text-decoration: none; }
 
@@ -780,6 +825,9 @@ a:hover { text-decoration: underline; }
   .nav { gap: 0.7rem; }
   .nav a:not(.theme-toggle) { font-size: 0.82rem; }
   .hero .wrap { padding-top: 4.5rem; padding-bottom: 4.2rem; }
+  /* Keep the "$" prompt on the role's first line instead of wrapping alone. */
+  .hero .role { display: block; }
+  .hero .role::before { content: "$ "; }
   .section { padding-top: 3.6rem; }
   .entry-head .when { white-space: normal; }
 }
@@ -794,4 +842,53 @@ a:hover { text-decoration: underline; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .card, .card:hover { transform: none; transition: none; }
   * { transition-duration: 0.01ms !important; }
+}
+
+/* ----- print ------------------------------------------------------------------
+   Print and "Save as PDF" never scroll, so the fade-in would leave everything
+   below the first screen blank: show all of it, in colors meant for paper. */
+@media print {
+  :root,
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --bg-alt: #ffffff;
+    --card: #ffffff;
+    --border: #d8dee4;
+    --text: #1f2328;
+    --text-dim: #4f5963;
+    --accent: #1a7f37;
+    --accent-fill: #1a7f37;
+    --accent-soft: rgba(26, 127, 55, 0.06);
+    --grid-line: transparent;
+    --shadow: none;
+  }
+
+  body { font-size: 11.5pt; }
+  .site-header, .skip-link, .shot-dialog, .cursor, .card-actions button { display: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .hero .wrap { padding: 0 0 1.5rem; }
+  .section { padding-top: 2.4rem; }
+  .site-footer { margin-top: 2.5rem; }
+  .card, .timeline > li, .fact-list, .about-grid { break-inside: avoid; }
+  .card:hover { transform: none; box-shadow: none; }
+
+  /* Solid buttons would print white-on-white without their background. */
+  .btn.primary, .btn.primary:hover, .demo-cta.solid, .demo-cta.solid:hover {
+    background: transparent;
+    border-color: var(--accent);
+    color: var(--accent);
+    filter: none;
+  }
+
+  /* "GitHub", "LinkedIn" and "Play now" don't say where they go on paper. */
+  .cta-row .btn[href^="http"]::after,
+  .contact-row a[href^="http"]::after,
+  .demo-cta.solid[href^="http"]::after {
+    content: " (" attr(href) ")";
+    position: static; /* not the touch-target ::after from the screen rules */
+    font-size: 0.85em;
+    font-weight: 400;
+    color: var(--text-dim);
+  }
 }
