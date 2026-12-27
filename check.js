@@ -107,14 +107,53 @@ function checkHtml(name, html, stripLeadingSlash, isHome) {
   return external;
 }
 
+// Pixel size of a JPEG or PNG file, read from its header (null otherwise).
+function imageSize(file) {
+  const bytes = fs.readFileSync(path.join(root, file));
+  if (bytes[0] === 0x89 && bytes[1] === 0x50) {
+    return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
+  }
+  if (bytes[0] === 0xff && bytes[1] === 0xd8) {
+    let at = 2;
+    while (at + 9 <= bytes.length && bytes[at] === 0xff) {
+      const marker = bytes[at + 1];
+      const length = bytes.readUInt16BE(at + 2);
+      // SOF0 to SOF15 carry the size, except four markers that are not SOF.
+      if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+        return { width: bytes.readUInt16BE(at + 7), height: bytes.readUInt16BE(at + 5) };
+      }
+      at += 2 + length;
+    }
+  }
+  return null;
+}
+
 // --- scripts.js --------------------------------------------------------------------
 function checkScript(name, html) {
   const js = read(name);
   const walkKeys = matches(js, /^ {4}([a-z][a-z0-9]*): \{\s*$/gm, 1);
-  const images = unique(matches(js, /\bimg:\s*"([^"]+)"/g, 1));
 
-  for (const image of images) {
-    if (!exists(image)) problems.push(name + " shows " + image + ", which does not exist");
+  for (const match of js.matchAll(/\bimg:\s*"([^"]+)"([^{}]*?)\}/g)) {
+    const image = match[1];
+    const rest = match[2];
+    if (!exists(image)) {
+      problems.push(name + " shows " + image + ", which does not exist");
+      continue;
+    }
+    // The walkthrough box takes a screenshot's shape before the picture has
+    // loaded, from the "ratio" written next to it (960 / 600 when there is
+    // none). A replaced screenshot has to bring its numbers along.
+    const size = imageSize(image);
+    if (!size) continue;
+    const ratio = /ratio:\s*"(\d+)\s*\/\s*(\d+)"/.exec(rest);
+    const written = ratio ? [Number(ratio[1]), Number(ratio[2])] : [960, 600];
+    if (written[0] !== size.width || written[1] !== size.height) {
+      problems.push(
+        name + " gives " + image + " the size " + written.join(" x ") +
+        (ratio ? "" : " (none is written, so 960 x 600 is assumed)") +
+        ", but the picture is " + size.width + " x " + size.height
+      );
+    }
   }
   for (const key of unique(matches(html, /\bdata-demo="([^"]+)"/g, 1))) {
     if (!walkKeys.includes(key)) problems.push(name + " has no walkthrough called " + key);

@@ -22,3 +22,7 @@ It is one hand-written page with no build step and no dependencies: open `index.
 1. Edit the files.
 2. Run `node check.js`. It needs Node.js and nothing else. Add `--links` to also check that the external links still work.
 3. Commit to `master` and push. GitHub Pages publishes the change within a minute or two.
+
+## Replacing a walkthrough screenshot
+
+The walkthrough box takes each screenshot's shape before the picture has loaded. The shape comes from the pixel size written next to the screenshot in `scripts.js` (`ratio`); 960 x 600 is assumed when there is none. A new screenshot with another size needs its numbers there. `node check.js` compares them with the file and says when they disagree.

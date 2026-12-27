@@ -16,20 +16,45 @@
       : "dark";
   }
 
+  function currentTheme() {
+    return explicitTheme() || osTheme();
+  }
+
+  // The button shows the theme you would switch TO, so its name does too.
+  function updateToggleButton() {
+    var label = currentTheme() === "dark" ? "Switch to light theme" : "Switch to dark theme";
+    button.setAttribute("aria-label", label);
+    button.title = label;
+  }
+
+  function tintBrowserBar(theme) {
+    var meta = document.getElementById("theme-color-meta");
+    if (meta) meta.setAttribute("content", theme === "light" ? "#ffffff" : "#0d1117");
+  }
+
   if (button) {
-    button.setAttribute("aria-pressed", explicitTheme() !== null ? "true" : "false");
+    updateToggleButton();
 
     button.addEventListener("click", function () {
-      var current = explicitTheme() || osTheme();
-      var next = current === "dark" ? "light" : "dark";
+      var next = currentTheme() === "dark" ? "light" : "dark";
       root.dataset.theme = next;
-      button.setAttribute("aria-pressed", "true");
-      var meta = document.getElementById("theme-color-meta");
-      if (meta) meta.setAttribute("content", next === "light" ? "#ffffff" : "#0d1117");
+      tintBrowserBar(next);
+      updateToggleButton();
       try {
         localStorage.setItem("theme", next);
       } catch (e) { /* storage blocked — theme still applies for this page view */ }
     });
+
+    // Until the person chooses, the page follows the device: so do the name
+    // and the browser bar when the device changes its mind.
+    var devicePreference = window.matchMedia("(prefers-color-scheme: light)");
+    var followDevice = function () {
+      if (explicitTheme() !== null) return;
+      tintBrowserBar(osTheme());
+      updateToggleButton();
+    };
+    if (devicePreference.addEventListener) devicePreference.addEventListener("change", followDevice);
+    else if (devicePreference.addListener) devicePreference.addListener(followDevice);
   }
 
   var year = document.getElementById("year");
@@ -39,8 +64,12 @@
   // screenshots. Clicking a thumbnail opens the tour at that step; the
   // "Take the tour" button starts from the beginning. Without JS the
   // thumbnails still link to the plain images.
+  // Each step's "ratio" is its screenshot's pixel size. The box is sized from
+  // it before the picture has loaded, so the box never jumps; 960 / 600 when
+  // none is written. node check.js compares them with the files.
   var DEMOS = {
     inbox: {
+      label: "Inbox, Please",
       ctaLabel: "Play it now",
       ctaHref: "https://haytes.github.io/InboxPlease/",
       steps: [
@@ -76,22 +105,26 @@
         },
         {
           img: "src/images/projects/inbox-07-debrief.jpg",
+          ratio: "960 / 787",
           title: "The debrief",
           body: "Every shift ends judgment-by-judgment. Each missed red flag is marked by whether you actually examined it — did you open the headers, hover the link, check the attachment — before you ruled?"
         },
         {
           img: "src/images/projects/inbox-08-final.jpg",
+          ratio: "960 / 1162",
           title: "The report card",
           body: "After day six: weighted accuracy with a letter grade, catch rate per attack category, trap-avoidance stats (did you false-alarm the legitimate mail?), and every red flag you missed ranked by frequency."
         },
         {
           img: "src/images/projects/inbox-09-print.jpg",
+          ratio: "960 / 903",
           title: "File the record",
           body: "A printable training record with signature lines, generated from the run — the compliance paperwork that turns a browser game into training evidence."
         }
       ]
     },
     numbers: {
+      label: "House Numbers",
       ctaLabel: "Try it live",
       ctaHref: "https://housenumbers.vercel.app",
       steps: [
@@ -103,6 +136,7 @@
       ]
     },
     riftbound: {
+      label: "Riftbound Tracker",
       steps: [
         {
           img: "src/images/projects/riftbound-01-tour.jpg",
@@ -136,7 +170,8 @@
   var dialog = document.getElementById("shot-dialog");
 
   if (dialog && typeof dialog.showModal === "function") {
-    var stageImg = dialog.querySelector(".demo-stage img");
+    var stage = dialog.querySelector(".demo-stage");
+    var stageImg = stage.querySelector("img");
     var stepEl = dialog.querySelector(".demo-step");
     var titleEl = dialog.querySelector(".demo-title");
     var bodyEl = dialog.querySelector(".demo-body");
@@ -144,11 +179,22 @@
     var prevBtn = dialog.querySelector("[data-demo-prev]");
     var nextBtn = dialog.querySelector("[data-demo-next]");
     var ctaLink = dialog.querySelector("[data-demo-cta]");
+    var closeBtn = dialog.querySelector("[data-demo-close]");
     var current = null;
     var index = 0;
+    var shownStep = null;
+
+    // A screenshot whose written size is stale (it was replaced) still gets a
+    // box of its true shape once the picture itself has arrived.
+    function rememberShape(img, step) {
+      if (step && img.naturalWidth) step.ratio = img.naturalWidth + " / " + img.naturalHeight;
+    }
 
     function render() {
       var step = current.steps[index];
+      var focused = document.activeElement;
+      shownStep = step;
+      stage.style.aspectRatio = step.ratio || "960 / 600";
       stageImg.src = step.img;
       stageImg.alt = step.title + " — screenshot";
       stepEl.textContent = (index + 1) + " / " + current.steps.length;
@@ -159,19 +205,34 @@
       nextBtn.hidden = last;
       ctaLink.hidden = !last || !current.ctaHref;
       if (current.ctaHref) {
+        var call = current.ctaLabel || "Learn more";
         ctaLink.href = current.ctaHref;
-        ctaLink.textContent = (current.ctaLabel || "Learn more") + " ↗";
+        ctaLink.textContent = call + " ↗";
+        ctaLink.setAttribute("aria-label", call + " (opens in a new tab)");
       }
       Array.prototype.forEach.call(dotsEl.children, function (dot, i) {
-        dot.classList.toggle("on", i === index);
-        if (i === index) dot.setAttribute("aria-current", "true");
+        var on = i === index;
+        dot.classList.toggle("on", on);
+        // The row of dots is one stop for Tab; the arrow keys move between steps.
+        dot.tabIndex = on ? 0 : -1;
+        if (on) dot.setAttribute("aria-current", "true");
         else dot.removeAttribute("aria-current");
       });
 
+      // The control that was pressed can disappear with the step (Next on the
+      // last one, Back's job done on the first, the link when going back): keep
+      // the keyboard on a control that is still there.
+      if (dotsEl.contains(focused)) dotsEl.children[index].focus();
+      if (focused === nextBtn && nextBtn.hidden) (ctaLink.hidden ? prevBtn : ctaLink).focus();
+      else if (focused === ctaLink && ctaLink.hidden) prevBtn.focus();
+      else if (focused === prevBtn && prevBtn.disabled && !nextBtn.hidden) nextBtn.focus();
+
       // Warm the next image so stepping forward doesn't flash an empty stage.
-      if (current.steps[index + 1]) {
+      var upcoming = current.steps[index + 1];
+      if (upcoming) {
         var preload = new Image();
-        preload.src = current.steps[index + 1].img;
+        preload.onload = function () { rememberShape(preload, upcoming); };
+        preload.src = upcoming.img;
       }
     }
 
@@ -180,6 +241,7 @@
       if (!demo) return;
       current = demo;
       index = Math.min(Math.max(step - 1, 0), demo.steps.length - 1);
+      dialog.setAttribute("aria-label", (demo.label || "App") + " walkthrough");
 
       dotsEl.innerHTML = "";
       demo.steps.forEach(function (_, i) {
@@ -194,7 +256,16 @@
       render();
       document.body.style.overflow = "hidden"; // lock background scroll while open
       dialog.showModal();
+      dialog.focus(); // the box itself, so its name is read before its parts
     }
+
+    stageImg.addEventListener("load", function () {
+      rememberShape(stageImg, shownStep);
+      if (shownStep && shownStep === current.steps[index]) {
+        stage.style.aspectRatio = shownStep.ratio;
+      }
+    });
+    if (closeBtn) closeBtn.addEventListener("click", function () { dialog.close(); });
 
     prevBtn.addEventListener("click", function () {
       if (index > 0) { index--; render(); }
