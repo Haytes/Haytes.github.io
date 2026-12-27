@@ -34,6 +34,6 @@ The walkthrough box takes each screenshot's shape before the picture has loaded.
 The site is served at `mhayter.ca`. For it to work, the domain's DNS has to point at GitHub Pages:
 
 - `@` (the domain itself): four A records, `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-- `www`: a CNAME record pointing at `Haytes.github.io`
+- `www`: a CNAME record pointing at `Haytes.github.io`. A `www` record pointing at `mhayter.ca` reaches GitHub Pages too, since `@` does; if `www.mhayter.ca` does not open after the switch, point it at `Haytes.github.io`.
 
-The address `haytes.github.io` keeps working and forwards to `mhayter.ca`. If the domain ever changes, update `CNAME`, the canonical link and the addresses in `index.html`, `scripts.js`, `robots.txt`, `sitemap.xml` and the label on `og-image.png`; `node check.js` lists what was missed.
+The domain's other records (`unraid`, `jellyfin`, `seerr`, the mail records and `emailfwd`) are separate and stay as they are. The address `haytes.github.io` keeps working and forwards to `mhayter.ca`. If the domain ever changes, update `CNAME`, the canonical link and the addresses in `index.html`, `scripts.js`, `robots.txt`, `sitemap.xml` and the label on `og-image.png`; `node check.js` lists what was missed.
