@@ -327,16 +327,12 @@
           <div class="setup-list">
 
             <article class="card">
-              <h3>Network</h3>
-              <p class="pitch">UniFi gateway, Pi-hole as DNS for the whole home network, a reverse proxy with HTTPS.</p>
-            </article>
-
-            <article class="card">
               <h3>Monitoring</h3>
-              <p class="pitch">A home SIEM on Splunk, fed by a small custom log shipper: eleven log sources, one index per app, five dashboards, and nothing leaves the home network.</p>
+              <p class="pitch">A real SIEM — Splunk, the same platform I run incidents on at work — fed by a small custom log shipper: eleven log sources, one index per app, five dashboards, and nothing leaves the home network.</p>
               <ul class="points">
-                <li>The gateway sends its own events; for everything else the shipper goes to where each app keeps its logs: mostly log files, one database it only reads, one container's output stream</li>
-                <li>About 100,000 events a day, most of them already parsed into fields</li>
+                <li><strong>Everything reports in:</strong> the gateway ships its own events; for everything else the shipper goes to where each app keeps its logs — log files, one database it only reads, one container's output stream</li>
+                <li><strong>About 100,000 events a day,</strong> most of them already parsed into searchable fields</li>
+                <li><strong>It anchors the rest:</strong> the automation below reads these same indexes and opens a case the moment something looks wrong</li>
               </ul>
             </article>
 
@@ -344,9 +340,15 @@
               <h3>Automation</h3>
               <p class="pitch">TraceCat, self-hosted next to the SIEM: nine small workflows with no AI step — they watch, file what they see, and open a case only when something looks wrong.</p>
               <ul class="points">
-                <li><strong>Watchers:</strong> gateway events, sign-ins and outside access, server health, and the log pipelines themselves — checked around the clock</li>
-                <li><strong>Daily summaries:</strong> a morning report of the day before, saved as a case, and the top devices by traffic</li>
-                <li><strong>On call, not on a clock:</strong> hourly traffic intake over a webhook, a paused ad-traffic monitor, and an ad-block list sync that only ever runs by hand</li>
+                <li><strong>UniFi Event Watcher</strong> — keeps an eye on gateway events</li>
+                <li><strong>Auth &amp; External Access Watcher</strong> — watches sign-ins and access from outside</li>
+                <li><strong>North Health Watcher</strong> — tracks the server's own health</li>
+                <li><strong>Log Pipeline Watcher</strong> — watches the log pipelines themselves</li>
+                <li><strong>Morning Report</strong> — a written look back at the day before, saved as a case</li>
+                <li><strong>NetFlow Hourly Intake</strong> — traffic details arrive as devices send them</li>
+                <li><strong>NetFlow Daily Summary</strong> — a ranking of the busiest devices</li>
+                <li><strong>Ad Traffic Monitor</strong> — a look at ad-blocking traffic; paused for now</li>
+                <li><strong>Block List Sync</strong> — refreshes the ad-block list; runs only by hand</li>
               </ul>
             </article>
 
