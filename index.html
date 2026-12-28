@@ -327,8 +327,10 @@
           <div class="setup-list">
 
             <article class="card">
-              <h3>Monitoring</h3>
-              <p class="pitch">A real SIEM — Splunk, the same platform I run incidents on at work — fed by a small custom log shipper: eleven log sources, one index per app, five dashboards, and nothing leaves the home network.</p>
+              <div class="setup-head">
+                <h3>Monitoring</h3>
+                <p class="pitch">A real SIEM — Splunk, the same platform I run incidents on at work — fed by a small custom log shipper: eleven log sources, one index per app, five dashboards, and nothing leaves the home network.</p>
+              </div>
               <ul class="points">
                 <li><strong>Everything reports in:</strong> the gateway ships its own events; for everything else the shipper goes to where each app keeps its logs — log files, one database it only reads, one container's output stream</li>
                 <li><strong>About 100,000 events a day,</strong> most of them already parsed into searchable fields</li>
@@ -337,8 +339,10 @@
             </article>
 
             <article class="card">
-              <h3>Automation</h3>
-              <p class="pitch">TraceCat, self-hosted next to the SIEM: nine small workflows with no AI step — they watch, file what they see, and open a case only when something looks wrong.</p>
+              <div class="setup-head">
+                <h3>Automation</h3>
+                <p class="pitch">TraceCat, self-hosted next to the SIEM: nine small workflows with no AI step — they watch, file what they see, and open a case only when something looks wrong.</p>
+              </div>
               <ul class="points">
                 <li><strong>UniFi Event Watcher</strong> — keeps an eye on gateway events</li>
                 <li><strong>Auth &amp; External Access Watcher</strong> — watches sign-ins and access from outside</li>
@@ -353,8 +357,10 @@
             </article>
 
             <article class="card">
-              <h3>MausBot</h3>
-              <p class="pitch">My AI assistant, running on my own PC: it coordinates the other agents, keeps an eye on the home lab and reports back in plain words.</p>
+              <div class="setup-head">
+                <h3>MausBot</h3>
+                <p class="pitch">My AI assistant, running on my own PC: it coordinates the other agents, keeps an eye on the home lab and reports back in plain words.</p>
+              </div>
               <ul class="points">
                 <li><strong>Reporting:</strong> short messages with the verdict first, sent only when something changed</li>
                 <li><strong>Automations:</strong> standing watches where a small script checks first, so no AI time is spent until there is something to say</li>

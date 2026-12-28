@@ -553,10 +553,10 @@ li a {
 
 /* ----- current setups ------------------------------------------------------ */
 
-/* The server itself gets one line, then the parts worth showing. The cards fill
-   column by column (Network and Monitoring, then Automation and MausBot), so a
-   short card never shares a row with a long one; narrow screens read them in
-   that same order. */
+/* The server itself gets one line, then the parts worth showing. Each setup is
+   a full-width row — name and pitch on the left, details on the right — since
+   the Monitoring and Automation entries carry too much text for card columns.
+   On narrow screens the halves stack in reading order. */
 .setup-lead {
   margin: 0 0 1.6rem;
   font-size: 1.2rem;
@@ -565,10 +565,32 @@ li a {
 
 .setup-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(2, auto);
-  grid-auto-flow: column;
   gap: 1.3rem;
+}
+
+/* These rows are reference text, not clickable cards: no lift, no shadow. */
+.setup-list .card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Name and pitch live in one block so they always sit together at the top;
+   on wide screens the details column sits beside them. */
+.setup-head {
+  display: grid;
+  gap: 0.55rem;
+}
+
+@media (min-width: 800px) {
+  .setup-list .card {
+    display: grid;
+    grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+    column-gap: 2.4rem;
+    align-items: start;
+  }
+
+  .setup-list .card .setup-head { grid-column: 1; }
+  .setup-list .card .points { grid-column: 2; margin: 0; }
 }
 
 /* Where the browser knows it (ignored where it does not), the last line of a
@@ -937,7 +959,6 @@ li a {
   .about-grid { grid-template-columns: 1fr; }
   .about-photo { max-width: 170px; }
   .project-grid { grid-template-columns: 1fr; }
-  .setup-list { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
 }
 
 @media (max-width: 560px) {
