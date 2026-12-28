@@ -352,7 +352,7 @@
   if ("IntersectionObserver" in window &&
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     var revealables = document.querySelectorAll(
-      ".section-header, .about-photo, .about-text, .timeline > li, .card"
+      ".section-header, .setup-lead, .about-photo, .about-text, .timeline > li, .card"
     );
     var revealer = new IntersectionObserver(function (entries, obs) {
       entries.forEach(function (entry) {

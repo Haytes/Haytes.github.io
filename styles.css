@@ -551,6 +551,40 @@ li a {
   gap: 0.42rem;
 }
 
+/* ----- current setups ------------------------------------------------------ */
+
+/* The server itself gets one line, then the parts worth showing. The cards fill
+   column by column (Network and Monitoring, then Automation and MausBot), so a
+   short card never shares a row with a long one; narrow screens read them in
+   that same order. */
+.setup-lead {
+  margin: 0 0 1.6rem;
+  font-size: 1.2rem;
+  line-height: 1.45;
+}
+
+.setup-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, auto);
+  grid-auto-flow: column;
+  gap: 1.3rem;
+}
+
+/* Where the browser knows it (ignored where it does not), the last line of a
+   card is not left with one word on its own. */
+.setup-list .pitch,
+.setup-list .points li { text-wrap: pretty; }
+
+/* A label that starts a line ("Reporting:") stands out from the dim text. */
+.setup-list .points strong { color: var(--text); font-weight: 600; }
+
+.setup-as-of {
+  margin: 1.3rem 0 0;
+  color: var(--text-dim);
+  font-size: 0.82rem;
+}
+
 /* ----- scrollspy / active nav ------------------------------------------------ */
 
 .nav a.active {
@@ -903,6 +937,7 @@ li a {
   .about-grid { grid-template-columns: 1fr; }
   .about-photo { max-width: 170px; }
   .project-grid { grid-template-columns: 1fr; }
+  .setup-list { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
 }
 
 @media (max-width: 560px) {
@@ -923,7 +958,9 @@ li a {
   .entry-head .when { white-space: normal; }
 }
 
-@media (max-width: 385px) {
+/* With four links in the menu, the name in the corner stops fitting on one
+   line below this width (it did below 386px when there were three). */
+@media (max-width: 427px) {
   .logo { display: none; }
 }
 
